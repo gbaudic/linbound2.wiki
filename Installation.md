@@ -4,8 +4,16 @@
 
 As of today, no releases have been produced, so the code is on the repository. Simply clone the git repository. 
 
-The code is being developed with eclipse CDT under Linux, VS 2019 Community on Windows and with Linux as primary target, but is meant to be as cross-platform as possible. In order to compile it, simply use the cmake-based compilation chain. cmake ; make; make install (although you may have surprises when installing, please report them or even better, suggest a fix).  
-The cmake script has some variables that you can set before compilation. 
+The code is being developed with eclipse CDT under Linux, VS 2019 Community on Windows and with Linux as primary target, but is meant to be as cross-platform as possible. In order to compile it, simply use the cmake-based compilation chain. CMake >= 3.9 (ideally 3.10 or above) is required, because previous versions lack proper support for the Google Test library. 
+
+`cmake . `  
+`make`  
+`make install` (although you may have surprises when installing, please report them or even better, suggest a fix).  
+
+The cmake script has some variables that you can set before compilation:
+* ENABLE_TESTS (default: ON) to build the test suite
+* ENABLE_SERVER (default: OFF) to build the server (no specific code implemented for the moment)
+* RESOURCE_PREFIX to tell the program where to look for the images, sounds and fonts. Default on Windows is `./res`, which makes sense both on an install and when debugging; on Linux, it will default to the standard install location in `/usr/local`, so you may have to override it when debugging. 
 
 ## How to compile
 
@@ -14,3 +22,14 @@ Please refer to the page [[Libraries|Libraries]] for a list of required dependen
 ## How to translate
 
 TBD
+
+## How to create an installer
+
+### Linux
+
+There is a build pipeline in place to create snaps, but due to an issue with permissions, they are not released. A spec file for RPMs is also offered at the root of the repository, but is untested. 
+
+### Windows
+
+Inno Setup has been chosen to make the setup script. There is already a .iss file at the root of the repository. This file expects to find the necessary DLL files in a subfolder called `dll`, which is not pushed on GitHub. Depending on your compilation toolchain (MSVC or MSYS), the list of DLLs will slightly vary. Most of the SDL libraries can be found prebuilt except SDL2_gfx. For the others (tinyxml2, sqlite, box2d), you may have to build them yourself (for MSVC) or copy them from your MSYS installation. Guisan is a static library and will not cause any problems here.   
+For Visual Studio, you should copy the setup files for the redistributables from your installation to the root of the repository so they can be run when installing the program. For MSYS, several gcc-related DLLs have to be copied (libpthread, ...). Use a tool like [Dependency Walker](http://www.dependencywalker.com/) on the `linbound.exe` file to find out the full list. 
