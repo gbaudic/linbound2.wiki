@@ -12,7 +12,7 @@ The code is being developed with eclipse CDT under Linux, VS 2019 Community on W
 
 The cmake script has some variables that you can set before compilation:
 * ENABLE_TESTS (default: ON) to build the test suite
-* ENABLE_SERVER (default: OFF) to build the server (no specific code implemented for the moment)
+* ENABLE_SERVER (default: OFF) to build the server
 * RESOURCE_PREFIX to tell the program where to look for the images, sounds and fonts. Default on Windows is `./res`, which makes sense both on an install and when debugging; on Linux, it will default to the standard install location in `/usr/local`, so you may have to override it when debugging. 
 
 ## How to compile
@@ -21,7 +21,7 @@ Please refer to the page [[Libraries|Libraries]] for a list of required dependen
 
 ## How to translate
 
-TBD
+The application is not translatable at this time. 
 
 ## How to create an installer
 
